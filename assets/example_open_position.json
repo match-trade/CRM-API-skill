@@ -1,0 +1,10 @@
+{
+  "_comment": "POST /v1/trading-accounts/positions/open. orderSide is BUY or SELL. slPrice/tpPrice optional. Volume respects the instrument's volume precision. For Prediction Market, resolve the YES/NO PRED instrument via GET /v1/bets/{uuid}/outcomes and pass it as `instrument`.",
+  "systemUuid": "REPLACE_WITH_systemUuid",
+  "login": "REPLACE_WITH_TRADING_ACCOUNT_LOGIN",
+  "instrument": "EURUSD",
+  "orderSide": "BUY",
+  "volume": 0.10,
+  "slPrice": 1.0800,
+  "tpPrice": 1.1000
+}

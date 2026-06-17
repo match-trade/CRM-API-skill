@@ -1,0 +1,10 @@
+{
+  "_comment": "The RFC-7807-style problem+json error envelope the CRM-API returns for application errors. This particular 500 'Internal application error' is most often a disguised 415 (missing/!JSON Content-Type) or a bad reference value (e.g. wrong groupName). If the error body is HTML instead of this JSON, the failure is infrastructure (WAF/nginx/IP-not-whitelisted), not your request.",
+  "path": "/v1/prop/competitions/REPLACE_uuid/competition-accounts",
+  "status": 500,
+  "type": "error://broker-api/internal",
+  "title": "Internal error.",
+  "detail": "Internal application error.",
+  "timestamp": "2025-05-19T02:22:24.845Z",
+  "additionalInfo": null
+}

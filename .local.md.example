@@ -1,0 +1,13 @@
+# Copy this file to `.local.md` and fill in your own values. NEVER commit `.local.md`.
+#
+# baseURL  - environment base URL.
+#            Sandbox (shared, partnerID=0):  https://crm-api-demo.match-trader.com
+#            Production: broker-specific, provided with your production API key.
+# apiKey   - your CRM API key. Generated in CRM Back Office -> API Access. It inherits
+#            the permissions/role of the CRM user it belongs to (an Admin key has Admin
+#            rights). Tokens are valid until revoked. Keep it secret.
+# systemUuid - optional convenience default; obtain it from GET /v1/offers (offer.system.uuid).
+
+baseURL: https://crm-api-demo.match-trader.com
+apiKey: <YOUR_API_KEY_HERE>
+systemUuid: <OPTIONAL_SYSTEM_UUID>

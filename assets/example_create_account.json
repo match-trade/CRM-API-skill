@@ -1,0 +1,31 @@
+{
+  "_comment": "POST /v1/accounts. With offerUuid -> also creates a trading account under that offer (currency/leverage/demo come from the offer's group). Omit any field you don't set; do NOT send null/empty strings. Required: email, password, personalDetails.firstname, personalDetails.lastname.",
+  "email": "jane.doe@example.com",
+  "password": "Str0ng-Passw0rd!",
+  "offerUuid": "REPLACE_WITH_offerUuid_FROM_GET_v1_offers",
+  "clientType": "RETAIL",
+  "personalDetails": {
+    "firstname": "Jane",
+    "lastname": "Doe",
+    "dateOfBirth": "1990-01-15",
+    "citizenship": "GB",
+    "language": "en"
+  },
+  "contactDetails": {
+    "phoneNumber": "+441234567890",
+    "toContact": { "alreadyContacted": false }
+  },
+  "addressDetails": {
+    "country": "United Kingdom",
+    "city": "London",
+    "postCode": "EC1A 1BB",
+    "address": "1 Example Street"
+  },
+  "accountConfiguration": {
+    "branchUuid": "REPLACE_WITH_branchUuid_FROM_OFFER",
+    "roleUuid": "REPLACE_WITH_User_roleUuid"
+  },
+  "leadDetails": {
+    "source": "api-integration"
+  }
+}

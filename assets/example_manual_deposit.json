@@ -1,0 +1,8 @@
+{
+  "_comment": "POST /v1/deposits/manual. Use a gateway with method MANUAL whose currency matches the trading-account currency. amount is a number (minimum 0). Response: {uuid, created, status, transactionInfo:{amount,netAmount,currency}}. Withdrawals use the same shape at POST /v1/withdrawals/manual.",
+  "systemUuid": "REPLACE_WITH_systemUuid_FROM_OFFER",
+  "login": "REPLACE_WITH_TRADING_ACCOUNT_LOGIN",
+  "paymentGatewayUuid": "REPLACE_WITH_MANUAL_gatewayUuid",
+  "amount": 150,
+  "comment": "test deposit"
+}
