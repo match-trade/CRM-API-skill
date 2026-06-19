@@ -17,7 +17,10 @@ receiver, and concise reference documentation covering every part of the API.
   and read deposit/withdrawal history with full status tracking.
 - **Trading** — open/close/edit positions and orders; pull open & closed positions, order
   history, ledgers and balance snapshots (single account or in bulk by logins/groups).
-- **Prop Trading (v2)** — challenges, competitions, evaluations, add-ons and snapshots.
+- **Prop Trading (v2)** — challenges, competitions, evaluations, add-ons and snapshots. Prop
+  accounts are created and managed through the `v2/prop/*` endpoints (`POST /v2/prop/prop-accounts`,
+  with `instantlyActive` for already-paid accounts), **not** the offers flow (offers create forex
+  accounts). See `references/prop.md`.
 - **Prediction Market** — browse bets and outcomes; trade the backing YES/NO instruments.
 - **Real-time data** — gRPC streams for equity, quotations, positions, orders, ledgers,
   trading events and CRM events; plus webhooks for CRM/payment events.

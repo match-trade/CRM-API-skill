@@ -21,6 +21,12 @@ maps to a backend **group**. So the flow is always:
 
 Offers/branches/roles are **read-only** via API (created in the CRM). You can't create or edit them here.
 
+This offer-based flow creates **forex / regular trading accounts**. Prop accounts are different:
+they are created and managed through the prop endpoints, not offers — creating an account from an
+offer won't enrol anyone in a challenge or register in the prop system (no `propAccountUuid`). To
+create a prop account, use `POST /v2/prop/prop-accounts`. See `prop.md`
+("Prop accounts vs forex accounts").
+
 ## Create account — `POST /v1/accounts`
 
 Creates a **user account**; if you include `offerUuid`, it **also** creates a trading account under

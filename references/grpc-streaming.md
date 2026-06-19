@@ -66,6 +66,9 @@ recommended low-latency path.
 
 ## Prop services (`com.matchtrade.broker_api.prop_grpc`)
 
+> These streams carry prop-system events and apply only to prop accounts (the prop side of the API,
+> not the forex/offers side). See `prop.md`.
+
 Prop RPCs take `google.protobuf.Empty` (no parameters):
 
 | Service | RPCs |
