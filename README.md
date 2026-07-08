@@ -17,13 +17,16 @@ receiver, and concise reference documentation covering every part of the API.
   and read deposit/withdrawal history with full status tracking.
 - **Trading** — open/close/edit positions and orders; pull open & closed positions, order
   history, ledgers and balance snapshots (single account or in bulk by logins/groups).
-- **Prop Trading (v2)** — challenges, competitions, evaluations, add-ons and snapshots.
+- **Prop Trading (v2)** — challenges, competitions, evaluations, add-ons and snapshots. Prop
+  accounts are created and managed through the `v2/prop/*` endpoints (`POST /v2/prop/prop-accounts`,
+  with `instantlyActive` for already-paid accounts), **not** the offers flow (offers create forex
+  accounts). See `references/prop.md`.
 - **Prediction Market** — browse bets and outcomes; trade the backing YES/NO instruments.
 - **Real-time data** — gRPC streams for equity, quotations, positions, orders, ledgers,
   trading events and CRM events; plus webhooks for CRM/payment events.
 - **SSO** — generate One-Time-Token login links into the trading platform.
 
-The full surface is **81 REST endpoints** plus the gRPC streaming services — all catalogued in
+The full surface is **91 REST endpoints** plus the gRPC streaming services — all catalogued in
 `references/`.
 
 ## Requirements
@@ -66,7 +69,7 @@ CHANGELOG.md                   Release notes
 references/
   environments.md              Base URLs, gRPC port, partnerID, rate limits, time format
   authentication.md            Bearer token, API ACCESS rights, OTT permission
-  endpoints.md                 Full 81-endpoint REST inventory (method + path + params)
+  endpoints.md                 Full 91-endpoint REST inventory (method + path + params)
   accounts.md                  Accounts & trading accounts; offer→group; lead vs client
   payments.md                  Gateways, deposits/withdrawals, credit, status lifecycle
   trading.md                   Positions, orders, trading-data, ledgers

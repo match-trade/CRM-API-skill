@@ -1,4 +1,4 @@
-# REST endpoint inventory (81 endpoints)
+# REST endpoint inventory (91 endpoints)
 
 Auto-generated from the published CRM-API docs and cross-checked against live UAT. **Paths and methods are normalized** (the docs show some methods lower-cased and some paths with/without a leading slash — they are equivalent). All paths are relative to the environment base URL; prepend it and send `Authorization: Bearer <apiKey>`.
 
@@ -98,30 +98,45 @@ Auto-generated from the published CRM-API docs and cross-checked against live UA
 | `GET` | `/v1/bets/{uuid}` | — | 200 |
 | `GET` | `/v1/bets/{uuid}/outcomes` | — | 200 |
 
-## Prop Trading (v2)  (27)
+## Prop Trading (v2)  (37)
+
+> These are the surface for prop accounts. Prop accounts are **not** created from offers — creating
+> an account from an offer (`POST /v1/accounts`) makes a plain forex account, not a prop participant.
+> But prop accounts **are** creatable via the API: `POST /v2/prop/prop-accounts` (use
+> `instantlyActive: true` to create one already active / fee-paid). Challenges, competitions and
+> add-ons are also creatable here. See `accounts.md` and `prop.md`.
 
 | Method | Path | Required params | Returns |
 |---|---|---|---|
 | `POST` | `/v1/prop/challenge-statistics` | body: array of `challengeUuid` strings (required) — **not** `propAccountUuid`/`login`/`crmAccountUuid`; response is an unscoped Spring page of every account in the challenge(s), see `prop.md` | 200,400 |
 | `GET` | `/v1/prop/competitions/{competitionUuid}/accounts/{competitionAccountUuid}/account-statistics` | path: competitionUuid, competitionAccountUuid | 200,400,401,403,500 |
-| `GET` | `/v2/prop/prop-accounts` | query: `search` (free-text; **not** `query` — see `prop.md` Prop V2 gotchas), page, size, sort | 200 |
+| `POST` | `/v2/prop/add-ons` | body: name, description, challengeModifiers | 200 |
 | `DELETE` | `/v2/prop/add-ons/{addOnUuid}` | — | 204 |
 | `GET` | `/v2/prop/add-ons/{addOnUuid}` | — | 200 |
 | `PUT` | `/v2/prop/add-ons/{addOnUuid}` | body: name, description, challengeModifiers | 200 |
 | `GET` | `/v2/prop/broker-configuration` | — | 200 |
 | `PUT` | `/v2/prop/broker-configuration` | — | 200 |
+| `GET` | `/v2/prop/challenges` | — | 200 |
+| `POST` | `/v2/prop/challenges` | — | 200 |
 | `DELETE` | `/v2/prop/challenges/{challengeUuid}` | — | 200 |
 | `GET` | `/v2/prop/challenges/{challengeUuid}` | — | 200 |
+| `PUT` | `/v2/prop/challenges/{challengeUuid}` | — | 200 |
 | `GET` | `/v2/prop/challenges/{challengeUuid}/add-ons` | — | 200 |
 | `GET` | `/v2/prop/competition-accounts` | — | 200,400,401,403,500 |
 | `GET` | `/v2/prop/competitions` | — | 200,400,401,403,500 |
+| `POST` | `/v2/prop/competitions` | — | 200 |
+| `GET` | `/v2/prop/competitions/{competitionUuid}` | path: competitionUuid | 200 |
+| `PUT` | `/v2/prop/competitions/{competitionUuid}` | path: competitionUuid | 200 |
 | `POST` | `/v2/prop/competitions/{competitionUuid}/competition-accounts` | — | 200 |
 | `GET` | `/v2/prop/competitions/{competitionUuid}/competition-accounts/{competitionAccountUuid}` | path: competitionUuid, competitionAccountUuid | 200,400,401,403,500 |
 | `PUT` | `/v2/prop/competitions/{competitionUuid}/competition-accounts/{competitionAccountUuid}` | — | 200 |
 | `GET` | `/v2/prop/competitions/{competitionUuid}/ranking` | — | 200 |
 | `GET` | `/v2/prop/discounts` | — | 200 |
 | `GET` | `/v2/prop/evaluations` | — | 200 |
+| `GET` | `/v2/prop/prop-accounts` | query: `search` (free-text; **not** `query` — see `prop.md` Prop V2 gotchas), page, size, sort | 200 |
+| `POST` | `/v2/prop/prop-accounts` | body (all optional): challengeUuid, crmAccountUuid, instantlyActive, phaseStep, discountCode, addOnUuids | 200 |
 | `GET` | `/v2/prop/prop-accounts/{propAccountUuid}` | — | 200 |
+| `PUT` | `/v2/prop/prop-accounts/{propAccountUuid}` | — | 200 |
 | `GET` | `/v2/prop/prop-accounts/{propAccountUuid}/account-targets` | — | 200,404 |
 | `POST` | `/v2/prop/prop-accounts/{propAccountUuid}/evaluations/confirm` | — | 200 |
 | `POST` | `/v2/prop/prop-accounts/{propAccountUuid}/evaluations/reject` | — | 200 |
@@ -129,6 +144,7 @@ Auto-generated from the published CRM-API docs and cross-checked against live UA
 | `POST` | `/v2/prop/prop-accounts/{propAccountUuid}/force-snapshot` | — | 200 |
 | `GET` | `/v2/prop/prop-accounts/{propAccountUuid}/payments/deposits/amount` | — | 200 |
 | `GET` | `/v2/prop/prop-accounts/{propAccountUuid}/payments/withdrawals/info` | — | 200 |
+| `POST` | `/v2/prop/prop-accounts/{propAccountUuid}/payments/withdrawals/manual` | body: amount | 200 |
 
 ## Platform logs  (1)
 
@@ -136,4 +152,4 @@ Auto-generated from the published CRM-API docs and cross-checked against live UA
 |---|---|---|---|
 | `POST` | `/v2/platform-logs` | — | 200 |
 
-_Total: 81 endpoints._
+_Total: 91 endpoints._

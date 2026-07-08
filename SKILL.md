@@ -95,6 +95,15 @@ note: `references/authentication.md`. **Confirmed against the UAT environment: `
    envelope (`content`,`totalPages`,`number`,`size`). → `references/pagination-filtering.md`
 8. **`204 No Content` is success** (credit in/out, change-password, change-leverage). Don't treat
    the empty body as an error.
+9. **Offers create forex accounts, not prop accounts.** Regular trading accounts come from the
+   offer→group flow (`GET /v1/offers` → `POST /v1/accounts` with `offerUuid`). Creating an account
+   from an offer does **not** enrol anyone in a challenge or register in the prop system (no
+   `propAccountUuid`). Prop accounts are separate and are created/managed through the `v2/prop/*`
+   endpoints — including a real create endpoint, `POST /v2/prop/prop-accounts` (pass
+   `instantlyActive: true` to create one already active / fee-paid). → `references/prop.md`.
+10. **A `groups`-scoped/bulk prop read can return more than you expect.** `POST /v1/prop/challenge-statistics`
+    returns every account in the requested challenge(s), unscoped — see the rate-limit note above
+    and `references/prop.md`.
 
 ## Map of the API → reference files
 
@@ -102,7 +111,7 @@ note: `references/authentication.md`. **Confirmed against the UAT environment: `
 |---|---|---|
 | Base URLs, ports, partnerID, time, limits | `references/environments.md` | no |
 | Token, Bearer scheme, API ACCESS rights, OTT permission | `references/authentication.md` | no |
-| The full list of 81 REST endpoints (method + path) | `references/endpoints.md#rest-endpoint-inventory-81-endpoints` | no |
+| The full list of 91 REST endpoints (method + path) | `references/endpoints.md#rest-endpoint-inventory-91-endpoints` | no |
 | Create/update accounts & trading accounts, lead→client | `references/accounts.md` | yes |
 | Gateways, deposits, withdrawals, credit, statuses | `references/payments.md` | yes |
 | Positions, orders, trading-data, ledgers | `references/trading.md` | yes |
