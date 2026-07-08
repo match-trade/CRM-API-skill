@@ -1,0 +1,39 @@
+{
+  "_comment": "POST /v1/prop/challenge-statistics response for the request in example_challenge_statistics_request.json. This is an UNSCOPED Spring page envelope: content holds EVERY prop account belonging to the requested challenge(s), not just one account/login. There is no server-side filter to a single account -- page with a larger `size` (e.g. 200) and filter `content` client-side by login/tradingAccountId. See prop.md 'Prop V2 gotchas'.",
+  "content": [
+    {
+      "propAccountUuid": "a1b2c3d4-1111-4a11-8a11-000000000001",
+      "challengeUuid": "3f29b6b2-df6f-4b1b-9b7b-2b2e9b6a1a10",
+      "login": 500123,
+      "tradingAccountId": "500123",
+      "status": "ACTIVE_PARTICIPATING_IN_CHALLENGE",
+      "netProfit": 245.30,
+      "maxDrawdown": -3.2,
+      "tradingDays": 12
+    },
+    {
+      "propAccountUuid": "a1b2c3d4-2222-4a11-8a11-000000000002",
+      "challengeUuid": "3f29b6b2-df6f-4b1b-9b7b-2b2e9b6a1a10",
+      "login": 500124,
+      "tradingAccountId": "500124",
+      "status": "LOCKED_FAILED_CHALLENGE",
+      "netProfit": -812.10,
+      "maxDrawdown": -9.6,
+      "tradingDays": 5
+    },
+    {
+      "propAccountUuid": "a1b2c3d4-3333-4a11-8a11-000000000003",
+      "challengeUuid": "7c1a9e44-5b3e-4b0a-9b0e-1a2b3c4d5e6f",
+      "login": 500201,
+      "tradingAccountId": "500201",
+      "status": "ACTIVE_FUNDED",
+      "netProfit": 1523.75,
+      "maxDrawdown": -4.1,
+      "tradingDays": 41
+    }
+  ],
+  "totalPages": 1,
+  "totalElements": 3,
+  "number": 0,
+  "size": 200
+}

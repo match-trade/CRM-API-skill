@@ -1,0 +1,27 @@
+{
+  "_comment": "GET /v2/prop/prop-accounts?search=&page=0&size=10 -- read-only listing, Spring page envelope. Use `search` for free-text filtering, NOT `query`: `query` is accepted (200 OK) but silently ignored, returning the full unfiltered list. See prop.md 'Prop V2 gotchas'.",
+  "content": [
+    {
+      "propAccountUuid": "a1b2c3d4-1111-4a11-8a11-000000000001",
+      "challengeUuid": "3f29b6b2-df6f-4b1b-9b7b-2b2e9b6a1a10",
+      "login": 500123,
+      "status": "ACTIVE_PARTICIPATING_IN_CHALLENGE",
+      "phase": 1,
+      "balance": 10000.0,
+      "currency": "USD"
+    },
+    {
+      "propAccountUuid": "a1b2c3d4-2222-4a11-8a11-000000000002",
+      "challengeUuid": "3f29b6b2-df6f-4b1b-9b7b-2b2e9b6a1a10",
+      "login": 500124,
+      "status": "ACTIVE_FUNDED",
+      "phase": 3,
+      "balance": 50000.0,
+      "currency": "USD"
+    }
+  ],
+  "totalPages": 4,
+  "totalElements": 37,
+  "number": 0,
+  "size": 10
+}

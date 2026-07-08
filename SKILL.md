@@ -60,6 +60,12 @@ for acc in c.iter_items("v1/accounts", params={"accountType": "ALL"}):
 - Server time is **GMT (UTC+0)**. All timestamps are **RFC 3339** (`2024-01-13T09:20:04.651Z`),
   sometimes with nanoseconds in responses.
 - Rate limits: **500 req/min** standard, **200 req/min** bulk/resource-intensive. → `references/errors-and-troubleshooting.md`
+  - Tiering is by **response shape, not URL naming**: an endpoint that returns aggregate/bulk data
+    across many accounts is bulk-tier even if its path doesn't say `-by-logins-or-groups`.
+
+    | Endpoint | Tier | Why |
+    |---|---|---|
+    | `POST /v1/prop/challenge-statistics` | bulk (200/min) | returns every account in the challenge(s), not one — bulk-shaped despite the plain-looking path |
 
 ## Auth in one line
 
@@ -92,22 +98,22 @@ note: `references/authentication.md`. **Confirmed against the UAT environment: `
 
 ## Map of the API → reference files
 
-| You want to… | File |
-|---|---|
-| Base URLs, ports, partnerID, time, limits | `references/environments.md` |
-| Token, Bearer scheme, API ACCESS rights, OTT permission | `references/authentication.md` |
-| The full list of 80 REST endpoints (method + path) | `references/endpoints.md` |
-| Create/update accounts & trading accounts, lead→client | `references/accounts.md` |
-| Gateways, deposits, withdrawals, credit, statuses | `references/payments.md` |
-| Positions, orders, trading-data, ledgers | `references/trading.md` |
-| Prop Trading v2: challenges, competitions, evaluations | `references/prop.md` |
-| Prediction Market: bets, outcomes, PRED instruments | `references/prediction-market.md` |
-| gRPC streaming services, heartbeats, reconnection, error codes | `references/grpc-streaming.md` |
-| CRM events: webhooks + gRPC streams, SSO / One-Time-Token | `references/webhooks-and-events.md` |
-| Pagination, sorting, filtering, by-logins-or-groups bodies | `references/pagination-filtering.md` |
-| All enums (status, access, types, sides…) | `references/enums.md` |
-| Error model + a troubleshooting decision tree | `references/errors-and-troubleshooting.md` |
-| cURL / Node.js / PHP snippets | `references/code-examples.md` |
+| You want to… | File | Has worked JSON example? |
+|---|---|---|
+| Base URLs, ports, partnerID, time, limits | `references/environments.md` | no |
+| Token, Bearer scheme, API ACCESS rights, OTT permission | `references/authentication.md` | no |
+| The full list of 81 REST endpoints (method + path) | `references/endpoints.md#rest-endpoint-inventory-81-endpoints` | no |
+| Create/update accounts & trading accounts, lead→client | `references/accounts.md` | yes |
+| Gateways, deposits, withdrawals, credit, statuses | `references/payments.md` | yes |
+| Positions, orders, trading-data, ledgers | `references/trading.md` | yes |
+| Prop Trading v2: challenges, competitions, evaluations | `references/prop.md#prop-trading-v2` | yes |
+| Prediction Market: bets, outcomes, PRED instruments | `references/prediction-market.md#prediction-market` | no |
+| gRPC streaming services, heartbeats, reconnection, error codes | `references/grpc-streaming.md#grpc-streaming` | no |
+| CRM events: webhooks + gRPC streams, SSO / One-Time-Token | `references/webhooks-and-events.md` | yes |
+| Pagination, sorting, filtering, by-logins-or-groups bodies | `references/pagination-filtering.md#pagination-sorting-filtering` | yes |
+| All enums (status, access, types, sides…) | `references/enums.md#enum-catalogue` | no |
+| Error model + a troubleshooting decision tree | `references/errors-and-troubleshooting.md` | yes |
+| cURL / Node.js / PHP / TypeScript snippets | `references/code-examples.md` | yes |
 
 ## Scripts & assets
 
@@ -116,6 +122,9 @@ note: `references/authentication.md`. **Confirmed against the UAT environment: `
 - `scripts/smoke_test.py` — connectivity + auth check (defaults to sandbox); prints the IDs
   (`systemUuid`, `branchUuid`, `offerUuid`) you need next.
 - `scripts/grpc_quickstart.py` — gRPC connection/metadata/heartbeat template (bring your `.proto`).
-- `assets/` — example request bodies, the `500` error envelope, and an idempotent webhook handler.
+- `references/code-examples.md` also has a full TypeScript port of the same client (auth-scheme
+  fallback, HTML-vs-JSON error detection, 429/5xx backoff) for Node/TypeScript integrators.
+- `assets/` — example request bodies, read-only Prop V2 payloads, the `500` error envelope, and an
+  idempotent webhook handler.
 
 Default to **sandbox**. Only target production after explicit confirmation.

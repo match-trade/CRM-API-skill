@@ -1,0 +1,10 @@
+{
+  "_comment": "GET /v2/prop/prop-accounts/{propAccountUuid}/account-targets. Returns 404 (not this body) when no targets have been set yet for the account -- treat 404 as 'no data'. Whether a 200 with a null/empty body can ALSO represent 'no targets' has not been confirmed (observed-but-unconfirmed) -- this example reflects an account that DOES have targets set.",
+  "propAccountUuid": "a1b2c3d4-1111-4a11-8a11-000000000001",
+  "profitTarget": 800.0,
+  "maxLoss": 1000.0,
+  "maxDailyLoss": 500.0,
+  "minTradingDays": 5,
+  "currentNetProfit": 245.30,
+  "currentTradingDays": 12
+}

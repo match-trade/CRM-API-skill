@@ -1,0 +1,31 @@
+{
+  "_comment": "GET /v1/trading-accounts/trading-data/open-positions?systemUuid=...&login=500123. Read-only example built from the fields documented in trading.md/enums.md; the wrapper key shown here (`positions`) is illustrative -- confirm the exact envelope against a live call before parsing rigidly. For PRED positions, `instrument` is the YES/NO PRED instrument resolved via GET /v1/bets/{uuid}/outcomes -- see prediction-market.md.",
+  "positions": [
+    {
+      "positionId": "900123456",
+      "login": "500123",
+      "instrument": "PRED-ELECTION2028-YES",
+      "orderSide": "BUY",
+      "volume": 10.0,
+      "openPrice": 0.42,
+      "currentPrice": 0.47,
+      "profit": 50.0,
+      "swap": 0.0,
+      "commission": -0.5,
+      "openTime": "2026-06-20T14:03:11.000Z"
+    },
+    {
+      "positionId": "900123457",
+      "login": "500123",
+      "instrument": "EURUSD",
+      "orderSide": "SELL",
+      "volume": 0.5,
+      "openPrice": 1.0862,
+      "currentPrice": 1.0849,
+      "profit": 65.0,
+      "swap": -1.2,
+      "commission": -2.0,
+      "openTime": "2026-06-21T08:41:02.000Z"
+    }
+  ]
+}

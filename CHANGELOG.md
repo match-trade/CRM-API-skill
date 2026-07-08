@@ -3,6 +3,36 @@
 All notable changes to the Match-Trader CRM-API Integration Kit are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+- `POST /v1/prop/challenge-statistics` was badly under-documented: the body is a bare array of
+  `challengeUuid` strings (not `propAccountUuid`/`login`/`crmAccountUuid`, not an object), and the
+  response is an **unscoped** Spring page of every account in the challenge(s) — there's no
+  server-side single-account filter. Documented the recurring, unhelpful
+  `400 "Failed to parse json"` you get from any wrong body shape. Added
+  `GET /v2/prop/prop-accounts` (previously missing from the endpoint inventory) and documented
+  that its free-text filter param is `search`, not `query` — `query` is silently ignored (`200`,
+  full unfiltered list, no error).
+- Endpoint inventory: 80 → 81 endpoints (added the missing `prop-accounts` list call); clarified
+  what an empty `—` means in the "Required params" column.
+
+### Added
+- `references/prop.md`: "Prop V2 gotchas" section (login typing Prop-vs-Trading, the
+  challenge-statistics pitfall, account-targets 404 behaviour, prop-accounts `search` param) and a
+  best-effort partial shape reference for `PropAccountSummary` / `PropAccountDetails` /
+  `ChallengeStatistics` response items.
+- `assets/`: read-only Prop V2 example payloads (prop-accounts list, prop-account detail,
+  account-targets, trading-account, open-positions) and challenge-statistics request/response
+  examples.
+- `references/pagination-filtering.md`: added the `v2/prop/*` list endpoints to the Spring-page
+  envelope table and documented the `search` vs `query` param split.
+- `references/code-examples.md`: a fuller TypeScript client example with auth-scheme fallback on
+  401/403, HTML-vs-JSON error detection, and 429/5xx backoff, matching `crm_api.py`.
+- `SKILL.md`: rate-limit tiering note (bulk-shaped responses count against the 200/min tier even
+  without `-by-logins-or-groups` in the path) and a "worked JSON example?" column + section anchors
+  in the reference-file routing table.
+
 ## [1.0.0] — 2026-06-17
 
 Initial release.
@@ -14,7 +44,7 @@ Initial release.
   retry-with-backoff on `429`/`5xx`.
 - Connectivity & authentication smoke test (`scripts/smoke_test.py`).
 - gRPC streaming quickstart template (`scripts/grpc_quickstart.py`).
-- Reference documentation: environments, authentication, full 80-endpoint REST inventory,
+- Reference documentation: environments, authentication, full 81-endpoint REST inventory,
   accounts & trading accounts, payments, trading, Prop Trading v2, Prediction Market,
   gRPC streaming, CRM events & SSO, pagination/filtering, enum catalogue, error model &
   troubleshooting, and cURL/Node.js/PHP examples.

@@ -1,0 +1,20 @@
+{
+  "_comment": "GET /v1/trading-account?systemUuid=...&login=500123. login is a STRING here, while PropAccountSummary.login / PropAccountDetails.login carry the same value as a NUMBER -- normalize types before joining prop and trading data by login. Equity = Balance + Credit.",
+  "uuid": "b2c3d4e5-4444-4a11-8a11-000000000004",
+  "login": "500123",
+  "systemUuid": "b0a1c2d3-0000-4a11-8a11-0000000000ff",
+  "accountType": "REAL",
+  "access": "FULL",
+  "financeInfo": {
+    "balance": 10000.0,
+    "equity": 10120.5,
+    "profit": 120.5,
+    "netProfit": 120.5,
+    "margin": 200.0,
+    "freeMargin": 9920.5,
+    "marginLevel": 5060.25,
+    "credit": 0.0,
+    "currency": "USD",
+    "currencyPrecision": 2
+  }
+}

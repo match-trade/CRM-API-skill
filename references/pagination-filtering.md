@@ -18,11 +18,16 @@
 These still accept `sort`, `from`, `to` but ignore `page`/`size` (they're not paged).
 
 **2. Spring page envelope (paginated)** — `accounts`, `deposits`, `withdrawals`, `trading-accounts`
-(GET list), `platform-logs`:
+(GET list), `platform-logs`, and (verified live) the `v2/prop/*` list endpoints —
+`v2/prop/prop-accounts`, `v2/prop/competition-accounts`, `v2/prop/competitions`,
+`v2/prop/evaluations`, `v2/prop/discounts`, `v2/prop/challenges/{challengeUuid}/add-ons`:
 
 ```json
 { "content": [ ... ], "totalPages": 4, "totalElements": 37, "number": 0, "size": 10 }
 ```
+
+`POST /v1/prop/challenge-statistics` also returns this envelope, but **unscoped** — `content`
+holds every account in the requested challenge(s), not one account. See `prop.md`.
 
 `scripts/crm_api.py` handles both: `get()` returns the raw dict; `paginate()` / `iter_items()` walk
 the `content` envelope automatically and yield the named-wrapper lists as-is.
@@ -36,6 +41,7 @@ the `content` envelope automatically and yield the named-wrapper lists as-is.
 | `sort` | `created,desc` | most lists | format `field,asc` or `field,desc` |
 | `from` / `to` | — | most lists | RFC-3339 date-time window; UTC `Z` |
 | `query` | — | accounts, deposits, withdrawals, trading-accounts | free-text search |
+| `search` | — | `GET /v2/prop/prop-accounts` | free-text search — **this endpoint uses `search`, not `query`.** Sending `query` here is not an error: you get `200 OK` back with the full, unfiltered result set (silent no-op). There's no warning in the response — the only tell is that `totalElements` doesn't shrink. Verify manually. |
 | `accountType` | — | `GET /v1/accounts` | e.g. `ALL` |
 
 Example: `GET /v1/deposits?page=0&size=50&sort=created,desc&from=2026-05-01T00:00:00Z&to=2026-06-17T23:59:59Z`

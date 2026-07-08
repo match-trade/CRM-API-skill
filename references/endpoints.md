@@ -1,8 +1,13 @@
-# REST endpoint inventory (80 endpoints)
+# REST endpoint inventory (81 endpoints)
 
 Auto-generated from the published CRM-API docs and cross-checked against live UAT. **Paths and methods are normalized** (the docs show some methods lower-cased and some paths with/without a leading slash — they are equivalent). All paths are relative to the environment base URL; prepend it and send `Authorization: Bearer <apiKey>`.
 
 > `2xx` with body unless noted. `204` = success, empty body. `v2/*` = newer surface (Prop V2, platform-logs). Required params listed; everything else is optional. Full request/response field detail lives in the per-area reference files.
+>
+> **A `—` in "Required params" means the call takes no body/params at all.** If a call *does* take
+> a body but every field in it happens to be optional, that's written out explicitly (e.g.
+> `body: {} optional fields`) rather than left as `—` — don't read an empty dash as "has an
+> optional body"; it means "no body".
 
 
 ## Accounts & Trading Accounts  (11)
@@ -93,12 +98,13 @@ Auto-generated from the published CRM-API docs and cross-checked against live UA
 | `GET` | `/v1/bets/{uuid}` | — | 200 |
 | `GET` | `/v1/bets/{uuid}/outcomes` | — | 200 |
 
-## Prop Trading (v2)  (26)
+## Prop Trading (v2)  (27)
 
 | Method | Path | Required params | Returns |
 |---|---|---|---|
-| `POST` | `/v1/prop/challenge-statistics` | — | 200 |
+| `POST` | `/v1/prop/challenge-statistics` | body: array of `challengeUuid` strings (required) — **not** `propAccountUuid`/`login`/`crmAccountUuid`; response is an unscoped Spring page of every account in the challenge(s), see `prop.md` | 200,400 |
 | `GET` | `/v1/prop/competitions/{competitionUuid}/accounts/{competitionAccountUuid}/account-statistics` | path: competitionUuid, competitionAccountUuid | 200,400,401,403,500 |
+| `GET` | `/v2/prop/prop-accounts` | query: `search` (free-text; **not** `query` — see `prop.md` Prop V2 gotchas), page, size, sort | 200 |
 | `DELETE` | `/v2/prop/add-ons/{addOnUuid}` | — | 204 |
 | `GET` | `/v2/prop/add-ons/{addOnUuid}` | — | 200 |
 | `PUT` | `/v2/prop/add-ons/{addOnUuid}` | body: name, description, challengeModifiers | 200 |
@@ -130,4 +136,4 @@ Auto-generated from the published CRM-API docs and cross-checked against live UA
 |---|---|---|---|
 | `POST` | `/v2/platform-logs` | — | 200 |
 
-_Total: 80 endpoints._
+_Total: 81 endpoints._

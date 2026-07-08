@@ -1,0 +1,12 @@
+{
+  "_comment": "GET /v2/prop/prop-accounts/{propAccountUuid}. login is NUMERIC here; the same value shows up as a STRING on TradingAccount.login (see example_trading_account_response.json) -- normalize types before joining prop and trading data by login. See prop.md 'Prop V2 gotchas'.",
+  "propAccountUuid": "a1b2c3d4-1111-4a11-8a11-000000000001",
+  "challengeUuid": "3f29b6b2-df6f-4b1b-9b7b-2b2e9b6a1a10",
+  "login": 500123,
+  "status": "ACTIVE_PARTICIPATING_IN_CHALLENGE",
+  "phase": 1,
+  "balance": 10000.0,
+  "equity": 10120.5,
+  "currency": "USD",
+  "created": "2026-04-02T09:15:00.000Z"
+}
