@@ -1,0 +1,15 @@
+{
+  "_comment": "GET /v2/prop/prop-accounts/{propAccountUuid}/failure-snapshot -- 200 response (shape from the official crm-api docs; not yet captured live). Explains why the account failed and the trading values at failure time. Returns 404 (resource-not-found envelope, type error://broker-api/resource-not-found) when the account has not failed / no snapshot exists -- treat 404 as 'no data'. `accountFailureReason` example value from docs: MAX_LOSS_REACHED; the full published value set is not documented -- expect at least the evaluation-status values (see enums.md).",
+  "propAccountUuid": "a1b2c3d4-1111-4a11-8a11-000000000001",
+  "login": 500123,
+  "timestamp": "2026-05-03T09:47:43.659Z",
+  "accountFailureReason": "MAX_LOSS_REACHED",
+  "openPositions": 0,
+  "evalEquity": 183512.4,
+  "maxDailyLoss": 8000,
+  "maxLoss": 16000,
+  "startingBalance": 200000,
+  "activeDays": 70,
+  "tradingDays": 12,
+  "tradingPeriod": 30
+}

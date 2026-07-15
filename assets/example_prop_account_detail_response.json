@@ -1,12 +1,16 @@
 {
-  "_comment": "GET /v2/prop/prop-accounts/{propAccountUuid}. login is NUMERIC here; the same value shows up as a STRING on TradingAccount.login (see example_trading_account_response.json) -- normalize types before joining prop and trading data by login. See prop.md 'Prop V2 gotchas'.",
-  "propAccountUuid": "a1b2c3d4-1111-4a11-8a11-000000000001",
-  "challengeUuid": "3f29b6b2-df6f-4b1b-9b7b-2b2e9b6a1a10",
+  "_comment": "GET /v2/prop/prop-accounts/{propAccountUuid} -- 200 response. Field set from the official crm-api docs, matching live-verified integrator captures (2026-07). Same shape as one list item: `uuid`, `phaseName`+`phaseStep`, no balance/equity/currency here. `login` is NUMERIC; TradingAccount.login carries the same value as a STRING -- normalize types before joining prop and trading data by login (see prop.md 'Prop V2 gotchas'). Status enum (10 values) in enums.md, incl. AWAITING_PHASE_PAYMENT.",
+  "uuid": "a1b2c3d4-1111-4a11-8a11-000000000001",
   "login": 500123,
+  "name": "Jan Trader",
+  "email": "jan.trader@example.com",
+  "crmAccountUuid": "7ebf1059-0b22-4d94-b39d-3f96ae91877f",
+  "created": "2026-04-27T09:45:52.372Z",
+  "updated": "2026-04-27T09:45:52.372Z",
+  "challengeName": "Match Trader Dev 2 Steps - 2k",
+  "challengeUuid": "3f29b6b2-df6f-4b1b-9b7b-2b2e9b6a1a10",
+  "phaseName": "Match Trader Dev phase 1",
+  "phaseStep": 1,
   "status": "ACTIVE_PARTICIPATING_IN_CHALLENGE",
-  "phase": 1,
-  "balance": 10000.0,
-  "equity": 10120.5,
-  "currency": "USD",
-  "created": "2026-04-02T09:15:00.000Z"
+  "readyForEvaluation": false
 }

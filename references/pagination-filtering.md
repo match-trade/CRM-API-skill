@@ -18,9 +18,10 @@
 These still accept `sort`, `from`, `to` but ignore `page`/`size` (they're not paged).
 
 **2. Spring page envelope (paginated)** — `accounts`, `deposits`, `withdrawals`, `trading-accounts`
-(GET list), `platform-logs`, and (verified live) the `v2/prop/*` list endpoints —
-`v2/prop/prop-accounts`, `v2/prop/competition-accounts`, `v2/prop/competitions`,
-`v2/prop/evaluations`, `v2/prop/discounts`, `v2/prop/challenges/{challengeUuid}/add-ons`:
+(GET list), `platform-logs`, and the `v2/prop/*` list endpoints — `v2/prop/prop-accounts`
+(verified live), plus `v2/prop/competition-accounts`, `v2/prop/competitions`,
+`v2/prop/evaluations`, `v2/prop/discounts`, `v2/prop/challenges/{challengeUuid}/add-ons`
+(per the official docs — not independently verified live):
 
 ```json
 { "content": [ ... ], "totalPages": 4, "totalElements": 37, "number": 0, "size": 10 }

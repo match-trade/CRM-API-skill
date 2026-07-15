@@ -1,23 +1,37 @@
 {
-  "_comment": "GET /v2/prop/prop-accounts?search=&page=0&size=10 -- read-only listing, Spring page envelope. Use `search` for free-text filtering, NOT `query`: `query` is accepted (200 OK) but silently ignored, returning the full unfiltered list. See prop.md 'Prop V2 gotchas'.",
+  "_comment": "GET /v2/prop/prop-accounts?search=&page=0&size=10 -- 200 response, Spring page envelope. Field set from the official crm-api docs, matching live-verified integrator captures (2026-07): the id field is `uuid` (NOT `propAccountUuid`), phase is `phaseName` (string) + `phaseStep` (number) (NOT a single `phase`), and there is NO balance/currency on this endpoint (finance data lives on TradingAccount.financeInfo, a different call). `comment` was observed live but is absent from the docs schema. `login` is a NUMBER here (string on TradingAccount -- normalize before joining). Free-text filter is `search` (filters login, name, email, phaseName, challengeName), NOT `query` -- see prop.md 'Prop V2 gotchas'.",
   "content": [
     {
-      "propAccountUuid": "a1b2c3d4-1111-4a11-8a11-000000000001",
-      "challengeUuid": "3f29b6b2-df6f-4b1b-9b7b-2b2e9b6a1a10",
+      "uuid": "a1b2c3d4-1111-4a11-8a11-000000000001",
       "login": 500123,
+      "name": "Jan Trader",
+      "email": "jan.trader@example.com",
+      "crmAccountUuid": "7ebf1059-0b22-4d94-b39d-3f96ae91877f",
+      "challengeName": "Match Trader Dev 2 Steps - 2k",
+      "challengeUuid": "3f29b6b2-df6f-4b1b-9b7b-2b2e9b6a1a10",
+      "phaseName": "Match Trader Dev phase 1",
+      "phaseStep": 1,
       "status": "ACTIVE_PARTICIPATING_IN_CHALLENGE",
-      "phase": 1,
-      "balance": 10000.0,
-      "currency": "USD"
+      "readyForEvaluation": false,
+      "created": "2026-04-27T09:45:52.372Z",
+      "updated": "2026-04-27T09:45:52.372Z",
+      "comment": ""
     },
     {
-      "propAccountUuid": "a1b2c3d4-2222-4a11-8a11-000000000002",
-      "challengeUuid": "3f29b6b2-df6f-4b1b-9b7b-2b2e9b6a1a10",
+      "uuid": "a1b2c3d4-2222-4a11-8a11-000000000002",
       "login": 500124,
+      "name": "Eva Sample",
+      "email": "eva.sample@example.com",
+      "crmAccountUuid": "7ebf1059-0b22-4d94-b39d-3f96ae91877f",
+      "challengeName": "Match Trader Dev 2 Steps - 2k",
+      "challengeUuid": "3f29b6b2-df6f-4b1b-9b7b-2b2e9b6a1a10",
+      "phaseName": "Match Trader Dev funded",
+      "phaseStep": 3,
       "status": "ACTIVE_FUNDED",
-      "phase": 3,
-      "balance": 50000.0,
-      "currency": "USD"
+      "readyForEvaluation": true,
+      "created": "2026-04-27T09:45:52.372Z",
+      "updated": "2026-04-27T09:45:52.372Z",
+      "comment": ""
     }
   ],
   "totalPages": 4,

@@ -6,6 +6,33 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Fixed
+- **All Prop V2 / trading example payloads rebuilt from the official crm-api docs response
+  schemas** (cross-checked against live-verified integrator findings). The previous examples
+  were reconstructed, not captured, and had wrong field names/shapes: prop accounts use `uuid`
+  (not `propAccountUuid`) and `phaseName`+`phaseStep` (not `phase`), and carry no
+  balance/currency; challenge-statistics items use `profit` and nested
+  `maxDailyLoss`/`maxLoss`/`profitTarget` `{current, target}` objects (no `netProfit`,
+  `maxDrawdown` or flat `status`); account-targets returns percentage fields,
+  `minimumTradingPeriod` and a nested `targetLevels` object (no `minTradingDays`,
+  `currentNetProfit`, `currentTradingDays`); the trading-account object includes `created`,
+  `accountInfo`, `offerUuid`, `commissionUuid`, `group`, `leverage`; open-positions items use
+  `id`/`symbol`+`alias`/`side` with `stopLoss`, `takeProfit`, `netProfit`, `margin` and a nested
+  partials `positions[]` array. Each example file now states its provenance in `_comment`.
+- `references/prop.md` "Prop V2 read objects" rewritten to the docs-confirmed shapes;
+  documented the per-account variant `POST /v1/prop/{accountId}/challenge-statistics`.
+- `references/pagination-filtering.md`: "(verified live)" now applies only to
+  `v2/prop/prop-accounts`; the other `v2/prop/*` list endpoints are marked docs-derived.
+- `references/enums.md`: added the 10th account-in-challenge status `AWAITING_PHASE_PAYMENT`,
+  the `dailyLossCalcType` enum, and an honest `accountFailureReason` entry (full value set
+  unpublished).
+
+### Added
+- `assets/example_failure_snapshot_response.json` + failure-snapshot shape in `prop.md`
+  (docs-derived; 404 = no data).
+
+### Earlier unreleased changes
+
+### Fixed
 - `POST /v1/prop/challenge-statistics` was badly under-documented: the body is a bare array of
   `challengeUuid` strings (not `propAccountUuid`/`login`/`crmAccountUuid`, not an object), and the
   response is an **unscoped** Spring page of every account in the challenge(s) — there's no

@@ -109,6 +109,7 @@ Auto-generated from the published CRM-API docs and cross-checked against live UA
 | Method | Path | Required params | Returns |
 |---|---|---|---|
 | `POST` | `/v1/prop/challenge-statistics` | body: array of `challengeUuid` strings (required) — **not** `propAccountUuid`/`login`/`crmAccountUuid`; response is an unscoped Spring page of every account in the challenge(s), see `prop.md` | 200,400 |
+| `POST` | `/v1/prop/{accountId}/challenge-statistics` | statistics for one prop account (single object, same item shape as above) — see `prop.md` | 200 |
 | `GET` | `/v1/prop/competitions/{competitionUuid}/accounts/{competitionAccountUuid}/account-statistics` | path: competitionUuid, competitionAccountUuid | 200,400,401,403,500 |
 | `POST` | `/v2/prop/add-ons` | body: name, description, challengeModifiers | 200 |
 | `DELETE` | `/v2/prop/add-ons/{addOnUuid}` | — | 204 |

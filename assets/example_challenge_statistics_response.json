@@ -1,39 +1,61 @@
 {
-  "_comment": "POST /v1/prop/challenge-statistics response for the request in example_challenge_statistics_request.json. This is an UNSCOPED Spring page envelope: content holds EVERY prop account belonging to the requested challenge(s), not just one account/login. There is no server-side filter to a single account -- page with a larger `size` (e.g. 200) and filter `content` client-side by login/tradingAccountId. See prop.md 'Prop V2 gotchas'.",
+  "_comment": "POST /v1/prop/challenge-statistics -- 200 response for the request in example_challenge_statistics_request.json. Field set from the official crm-api docs, matching live-verified integrator captures (2026-07): the P&L field is `profit` (NOT `netProfit`/`maxDrawdown`), limits/targets are NESTED objects with {current, target} (maxDailyLoss, maxLoss, profitTarget) -- these feed challenge progress bars -- and there is NO flat `status` field. `tradingAccountId` is a UUID string; `login` is a number. Unscoped Spring page envelope: content holds EVERY prop account in the requested challenge(s) -- page with a larger `size` and filter client-side, or use the docs-documented per-account variant POST /v1/prop/{accountId}/challenge-statistics (returns a single object of this same shape).",
   "content": [
     {
-      "propAccountUuid": "a1b2c3d4-1111-4a11-8a11-000000000001",
-      "challengeUuid": "3f29b6b2-df6f-4b1b-9b7b-2b2e9b6a1a10",
-      "login": 500123,
-      "tradingAccountId": "500123",
-      "status": "ACTIVE_PARTICIPATING_IN_CHALLENGE",
-      "netProfit": 245.30,
-      "maxDrawdown": -3.2,
-      "tradingDays": 12
+      "tradingAccountId": "83c141e2-2a16-4472-8fb5-575e55680597",
+      "login": 148013,
+      "name": "Jan Trader",
+      "challengeName": "Match Trader Dev 2 Steps - 2k",
+      "phaseName": "Match Trader Dev phase 1",
+      "creationDate": "2026-04-20T13:45:02.023239Z",
+      "initialBalance": 200000,
+      "maxDailyLoss": {
+        "current": 0,
+        "target": 8000
+      },
+      "maxLoss": {
+        "current": 0,
+        "target": 16000
+      },
+      "profitTarget": {
+        "current": 0,
+        "target": 16000
+      },
+      "profit": 0,
+      "currency": "USD",
+      "isFunded": false,
+      "daysTraded": 0,
+      "activeDays": 70
     },
     {
-      "propAccountUuid": "a1b2c3d4-2222-4a11-8a11-000000000002",
-      "challengeUuid": "3f29b6b2-df6f-4b1b-9b7b-2b2e9b6a1a10",
-      "login": 500124,
-      "tradingAccountId": "500124",
-      "status": "LOCKED_FAILED_CHALLENGE",
-      "netProfit": -812.10,
-      "maxDrawdown": -9.6,
-      "tradingDays": 5
-    },
-    {
-      "propAccountUuid": "a1b2c3d4-3333-4a11-8a11-000000000003",
-      "challengeUuid": "7c1a9e44-5b3e-4b0a-9b0e-1a2b3c4d5e6f",
-      "login": 500201,
-      "tradingAccountId": "500201",
-      "status": "ACTIVE_FUNDED",
-      "netProfit": 1523.75,
-      "maxDrawdown": -4.1,
-      "tradingDays": 41
+      "tradingAccountId": "93d252f3-3b27-4583-9fc6-686f66791608",
+      "login": 148014,
+      "name": "Eva Sample",
+      "challengeName": "Match Trader Dev 2 Steps - 2k",
+      "phaseName": "Match Trader Dev phase 1",
+      "creationDate": "2026-04-20T13:45:02.023239Z",
+      "initialBalance": 200000,
+      "maxDailyLoss": {
+        "current": -1240.5,
+        "target": 8000
+      },
+      "maxLoss": {
+        "current": -1240.5,
+        "target": 16000
+      },
+      "profitTarget": {
+        "current": 3105.2,
+        "target": 16000
+      },
+      "profit": 3105.2,
+      "currency": "USD",
+      "isFunded": false,
+      "daysTraded": 12,
+      "activeDays": 70
     }
   ],
   "totalPages": 1,
-  "totalElements": 3,
+  "totalElements": 2,
   "number": 0,
   "size": 200
 }

@@ -1,31 +1,39 @@
 {
-  "_comment": "GET /v1/trading-accounts/trading-data/open-positions?systemUuid=...&login=500123. Read-only example built from the fields documented in trading.md/enums.md; the wrapper key shown here (`positions`) is illustrative -- confirm the exact envelope against a live call before parsing rigidly. For PRED positions, `instrument` is the YES/NO PRED instrument resolved via GET /v1/bets/{uuid}/outcomes -- see prediction-market.md.",
+  "_comment": "GET /v1/trading-accounts/trading-data/open-positions?systemUuid=...&login=... -- 200 response. Shape and example values from the official crm-api docs, matching live-verified integrator captures (2026-07). Envelope is {\"positions\": [...]} (docs-confirmed). The id field is `id` (NOT `positionId`); the instrument fields are `symbol` + `alias` (NOT `instrument`); the direction field is `side` (NOT `orderSide`). Each position carries `stopLoss`, `takeProfit`, `netProfit`, `margin` and a NESTED `positions[]` array of its partial fills (with `oldPartialVolume`). For PRED instruments see prediction-market.md.",
   "positions": [
     {
-      "positionId": "900123456",
-      "login": "500123",
-      "instrument": "PRED-ELECTION2028-YES",
-      "orderSide": "BUY",
-      "volume": 10.0,
-      "openPrice": 0.42,
-      "currentPrice": 0.47,
-      "profit": 50.0,
-      "swap": 0.0,
-      "commission": -0.5,
-      "openTime": "2026-06-20T14:03:11.000Z"
-    },
-    {
-      "positionId": "900123457",
-      "login": "500123",
-      "instrument": "EURUSD",
-      "orderSide": "SELL",
-      "volume": 0.5,
-      "openPrice": 1.0862,
-      "currentPrice": 1.0849,
-      "profit": 65.0,
-      "swap": -1.2,
-      "commission": -2.0,
-      "openTime": "2026-06-21T08:41:02.000Z"
+      "id": "W251439030041",
+      "symbol": "EURUSD",
+      "alias": "EURUSD",
+      "volume": 0.01,
+      "side": "BUY",
+      "openTime": "2025-12-11T12:34:38Z",
+      "openPrice": 1.17168,
+      "stopLoss": 0,
+      "takeProfit": 0,
+      "swap": 0,
+      "profit": -0.27,
+      "netProfit": -0.25,
+      "currentPrice": 1.17143,
+      "commission": 0.02,
+      "margin": 39.05,
+      "positions": [
+        {
+          "id": "W251439030041",
+          "symbol": "EURUSD",
+          "alias": "EURUSD",
+          "volume": 0.01,
+          "oldPartialVolume": 0,
+          "side": "BUY",
+          "openTime": "2025-12-11T12:34:38Z",
+          "openPrice": 1.17168,
+          "swap": 0,
+          "profit": -0.27,
+          "netProfit": -0.25,
+          "currentPrice": 1.17143,
+          "commission": 0.02
+        }
+      ]
     }
   ]
 }

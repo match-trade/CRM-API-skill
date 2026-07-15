@@ -44,8 +44,10 @@ different endpoints. Always match the enum to the endpoint. Values are **case-se
 
 | Field | Values |
 |---|---|
-| account-in-challenge `status` | `ACTIVE_PARTICIPATING_IN_CHALLENGE`, `ACTIVE_FUNDED`, `CREATED_NOT_YET_PAID_CHALLENGE_FEE`, `LOCKED_FAILED_CHALLENGE`, `AWAITING_COMPETITION_START`, `AWAITING_COMPETITION_FEE_NOT_PAID`, `ACTIVE_COMPETITION`, `LOCKED_FINISHED_COMPETITION`, `LOCKED_FAILED_COMPETITION` |
+| account-in-challenge `status` | `ACTIVE_PARTICIPATING_IN_CHALLENGE`, `ACTIVE_FUNDED`, `CREATED_NOT_YET_PAID_CHALLENGE_FEE`, `LOCKED_FAILED_CHALLENGE`, `AWAITING_COMPETITION_START`, `AWAITING_COMPETITION_FEE_NOT_PAID`, `ACTIVE_COMPETITION`, `LOCKED_FINISHED_COMPETITION`, `LOCKED_FAILED_COMPETITION`, `AWAITING_PHASE_PAYMENT` (10th value, REST docs only — absent from the prop gRPC enum below) |
 | evaluation `status` | `MAX_LOSS_REACHED`, `MAX_DAILY_LOSS_REACHED`, `PROFIT_TARGET_REACHED_OPEN_TRADES`, `PROFIT_TARGET_REACHED_NO_OPEN_TRADES` |
+| `accountFailureReason` (failure-snapshot) | Docs show only the example `MAX_LOSS_REACHED`; the full value set is **not published**. Expect at least the failure-type evaluation values (`MAX_LOSS_REACHED`, `MAX_DAILY_LOSS_REACHED`) — treat other values as possible and log unknowns instead of failing. |
+| `dailyLossCalcType` (account-targets) | `INITIAL`, `BALANCE`, `EQUITY`, `BALANCE_OR_EQUITY` |
 | challenge `type` | `DEFAULT`, `COMPETITION` |
 
 ## gRPC enums (proto)

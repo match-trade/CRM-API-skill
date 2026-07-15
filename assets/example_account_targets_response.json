@@ -1,10 +1,22 @@
 {
-  "_comment": "GET /v2/prop/prop-accounts/{propAccountUuid}/account-targets. Returns 404 (not this body) when no targets have been set yet for the account -- treat 404 as 'no data'. Whether a 200 with a null/empty body can ALSO represent 'no targets' has not been confirmed (observed-but-unconfirmed) -- this example reflects an account that DOES have targets set.",
+  "_comment": "GET /v2/prop/prop-accounts/{propAccountUuid}/account-targets -- 200 response. Field set from the official crm-api docs, matching live-verified integrator captures (2026-07): limits are PERCENTAGE fields (maxLossPercentage, maxDailyLossPercentage, profitTargetPercentage, maxDailyProfitPercentage), the trading-period field is `minimumTradingPeriod`/`maximumTradingPeriod` (NOT `minTradingDays`), and absolute equity floors live in the nested `targetLevels` object. Returns 404 (resource-not-found envelope) when no targets are set yet -- treat 404 as 'no data'. dailyLossCalcType enum: INITIAL | BALANCE | EQUITY | BALANCE_OR_EQUITY.",
   "propAccountUuid": "a1b2c3d4-1111-4a11-8a11-000000000001",
-  "profitTarget": 800.0,
-  "maxLoss": 1000.0,
-  "maxDailyLoss": 500.0,
-  "minTradingDays": 5,
-  "currentNetProfit": 245.30,
-  "currentTradingDays": 12
+  "login": 500123,
+  "maxLossPercentage": 8,
+  "maxDailyLossPercentage": 4,
+  "dailyLossCalcType": "INITIAL",
+  "profitTargetPercentage": 8,
+  "maxDailyProfitPercentage": 0,
+  "minimumTradingPeriod": 5,
+  "maximumTradingPeriod": 0,
+  "initialBalance": 200000,
+  "targetLevels": {
+    "maxDailyLossEquityLevel": 192000,
+    "maxLossEquityLevel": 184000,
+    "profitTargetEquityLevel": 216000,
+    "maxDailyProfitEquityLevel": 0,
+    "activeDays": 70,
+    "tradingDays": 12,
+    "maxDailyLossCalculationBase": 200000
+  }
 }

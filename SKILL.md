@@ -115,7 +115,7 @@ note: `references/authentication.md`. **Confirmed against the UAT environment: `
 | Create/update accounts & trading accounts, lead→client | `references/accounts.md` | yes |
 | Gateways, deposits, withdrawals, credit, statuses | `references/payments.md` | yes |
 | Positions, orders, trading-data, ledgers | `references/trading.md` | yes |
-| Prop Trading v2: challenges, competitions, evaluations | `references/prop.md#prop-trading-v2` | yes |
+| Prop Trading v2: challenges, competitions, evaluations | `references/prop.md#prop-trading-v2` | yes — shapes from official docs + live-verified findings; values illustrative, not captured payloads |
 | Prediction Market: bets, outcomes, PRED instruments | `references/prediction-market.md#prediction-market` | no |
 | gRPC streaming services, heartbeats, reconnection, error codes | `references/grpc-streaming.md#grpc-streaming` | no |
 | CRM events: webhooks + gRPC streams, SSO / One-Time-Token | `references/webhooks-and-events.md` | yes |

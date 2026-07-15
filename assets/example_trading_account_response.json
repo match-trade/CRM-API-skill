@@ -1,10 +1,19 @@
 {
-  "_comment": "GET /v1/trading-account?systemUuid=...&login=500123. login is a STRING here, while PropAccountSummary.login / PropAccountDetails.login carry the same value as a NUMBER -- normalize types before joining prop and trading data by login. Equity = Balance + Credit.",
-  "uuid": "b2c3d4e5-4444-4a11-8a11-000000000004",
+  "_comment": "GET /v1/trading-account?systemUuid=...&login=... -- 200 response. Field set from the official crm-api docs, matching live-verified integrator captures (2026-07); an earlier version of this file dropped `created`, `accountInfo`, `offerUuid`, `commissionUuid`, `group`, `leverage`. `login` is a STRING here, while PropAccount login is a NUMBER carrying the same value -- normalize types before joining prop and trading data. Equity = Balance + Credit. The GET /v1/trading-accounts list wraps items of this same shape in a Spring page envelope.",
+  "uuid": "570fa0c4-8d40-45c5-b835-ce43953dfaea",
   "login": "500123",
-  "systemUuid": "b0a1c2d3-0000-4a11-8a11-0000000000ff",
-  "accountType": "REAL",
+  "created": "2026-04-27T09:45:53.101Z",
+  "accountInfo": {
+    "uuid": "7ebf1059-0b22-4d94-b39d-3f96ae91877f",
+    "email": "jan.trader@example.com"
+  },
+  "offerUuid": "f6cbaca3-cc96-4275-a784-12659032b544",
+  "systemUuid": "8e9ed851-1e5e-479b-aa19-bade6a67d1d5",
+  "commissionUuid": "",
+  "group": "testUSD",
+  "leverage": 30,
   "access": "FULL",
+  "accountType": "REAL",
   "financeInfo": {
     "balance": 10000.0,
     "equity": 10120.5,

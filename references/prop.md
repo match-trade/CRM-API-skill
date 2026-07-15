@@ -80,7 +80,8 @@ account moves to `ACTIVE_PARTICIPATING_IN_CHALLENGE`. (For crypto fees the depos
 | `PUT /v2/prop/challenges/{challengeUuid}` | update a challenge |
 | `DELETE /v2/prop/challenges/{challengeUuid}` | delete a challenge |
 | `GET /v2/prop/challenges/{challengeUuid}/add-ons` | challenge add-ons |
-| `POST /v1/prop/challenge-statistics` | challenge statistics (note: still `v1`) |
+| `POST /v1/prop/challenge-statistics` | challenge statistics, all accounts in the challenge(s) (note: still `v1`) |
+| `POST /v1/prop/{accountId}/challenge-statistics` | statistics for **one** prop account (same item shape) |
 | `GET /v2/prop/add-ons/{addOnUuid}` · `POST /v2/prop/add-ons` · `PUT …` · `DELETE …` | manage add-ons |
 | `GET /v2/prop/discounts` | discounts |
 | `GET /v2/prop/evaluations` | evaluation requests list |
@@ -95,9 +96,11 @@ This endpoint's body shape is easy to get wrong, and the error message doesn't h
   **`challengeUuid`**, not `propAccountUuid`, not `login`, and not `crmAccountUuid`.
 - **The response is an *unscoped* Spring page envelope** — `{content, totalPages, totalElements,
   number, size}` — containing **every prop account belonging to the challenge(s) you asked
-  about**, not just one. There is **no server-side filter down to a single account/login**. To
-  find one account's stats: page through with a generous `size` (e.g. `size=200`) and filter
-  `content` client-side by `login` / `tradingAccountId`.
+  about**, not just one. This endpoint has no filter down to a single login. For one account's
+  stats, prefer the docs-documented per-account variant
+  **`POST /v1/prop/{accountId}/challenge-statistics`** (returns a single object of the same
+  shape); otherwise page through with a generous `size` (e.g. `size=200`) and filter `content`
+  client-side by `login` (note `tradingAccountId` is a UUID, not the login).
 - **A wrong body shape always comes back as the same generic `400 "Failed to parse json"`**,
   whether the JSON you sent is syntactically valid or not. The failure is a **type mismatch**
   against the endpoint's expected `List<UUID>`, not a JSON-syntax error — so don't waste time
@@ -150,8 +153,9 @@ This endpoint's body shape is easy to get wrong, and the error message doesn't h
 2. **`POST /v1/prop/challenge-statistics` takes an id type it doesn't validate helpfully, and its
    response is unscoped.** Body is a bare array of `challengeUuid` strings — not
    `propAccountUuid`/`login`/`crmAccountUuid`, and not an object. The response is every account in
-   the given challenge(s), Spring-paginated; page through (`size=200`) and filter client-side by
-   `login`/`tradingAccountId`. A wrong body shape always returns the same generic
+   the given challenge(s), Spring-paginated; for a single account use
+   `POST /v1/prop/{accountId}/challenge-statistics` instead, or page through (`size=200`) and
+   filter client-side by `login`. A wrong body shape always returns the same generic
    `400 "Failed to parse json"` regardless of whether the JSON itself parses — it's a type
    mismatch against `List<UUID>`, not a syntax error. Full detail above and in `endpoints.md`.
 3. **`GET /v2/prop/prop-accounts/{propAccountUuid}/account-targets` returns `404` when there are
@@ -165,54 +169,112 @@ This endpoint's body shape is easy to get wrong, and the error message doesn't h
    unfiltered one, you likely used the wrong param name; check that `totalElements` actually
    shrank before trusting the filter.
 
-## Prop V2 read objects (partial shapes)
+## Prop V2 read objects
 
-Best-effort field lists for the objects you'll hit most when building read-only Prop V2
-integrations. These are **not exhaustive** — brokers can configure additional fields — but cover
-what's documented elsewhere in this skill (see `accounts.md` `financeInfo`, `enums.md` for the
-status enums). Types are informal (JSON Schema-ish), not a formal schema file.
+Field lists below come from the **official crm-api docs response schemas** and match
+live-verified integrator captures (2026-07). Brokers cannot be assumed to add fields, but
+treat any extra field you observe as informational. Types are informal (JSON Schema-ish).
+Worked examples: `assets/example_prop_accounts_list_response.json`,
+`example_prop_account_detail_response.json`, `example_challenge_statistics_response.json`,
+`example_account_targets_response.json`, `example_failure_snapshot_response.json`.
 
-**`PropAccountSummary`** — one item inside `GET /v2/prop/prop-accounts` → `content[]`:
-
-```json
-{
-  "propAccountUuid": "string (uuid)",
-  "challengeUuid": "string (uuid)",
-  "login": 500123,
-  "status": "string — see enums.md: account-in-challenge status",
-  "phase": 1,
-  "balance": 10000.0,
-  "currency": "USD"
-}
-```
-
-**`PropAccountDetails`** — `GET /v2/prop/prop-accounts/{propAccountUuid}`:
+**`PropAccountSummary`** — one item inside `GET /v2/prop/prop-accounts` → `content[]`
+(Spring page envelope). Note: the id field is **`uuid`** (not `propAccountUuid`), phase is
+**`phaseName` + `phaseStep`** (not a single `phase`), and there is **no balance/currency**
+here — finance data lives on `TradingAccount.financeInfo` (a different call):
 
 ```json
 {
-  "propAccountUuid": "string (uuid)",
-  "challengeUuid": "string (uuid)",
+  "uuid": "string (uuid)",
   "login": 500123,
-  "status": "string — see enums.md: account-in-challenge status",
-  "phase": 1,
-  "balance": 10000.0,
-  "equity": 10120.5,
-  "currency": "USD",
-  "created": "string (RFC 3339)"
+  "name": "string",
+  "email": "string",
+  "crmAccountUuid": "string (uuid)",
+  "challengeName": "string",
+  "challengeUuid": "string (uuid)",
+  "phaseName": "string",
+  "phaseStep": 1,
+  "status": "string — see enums.md: account-in-challenge status (10 values incl. AWAITING_PHASE_PAYMENT)",
+  "readyForEvaluation": false,
+  "created": "string (RFC 3339)",
+  "updated": "string (RFC 3339)",
+  "comment": "string — observed live; absent from the docs schema"
 }
 ```
+
+**`PropAccountDetails`** — `GET /v2/prop/prop-accounts/{propAccountUuid}`: same field set as
+`PropAccountSummary` (minus `comment`, per docs). No balance/equity/currency here either.
 
 **`ChallengeStatistics` response item** — one entry inside `content[]` of
-`POST /v1/prop/challenge-statistics`:
+`POST /v1/prop/challenge-statistics` (the per-account variant
+`POST /v1/prop/{accountId}/challenge-statistics` returns a single object of this same shape).
+The P&L field is **`profit`**; limits/targets are **nested `{current, target}` objects** —
+these are what challenge progress bars are built from. There is **no flat `status`** field:
+
+```json
+{
+  "tradingAccountId": "string (uuid) — NOT the login",
+  "login": 148013,
+  "name": "string",
+  "challengeName": "string",
+  "phaseName": "string",
+  "creationDate": "string (RFC 3339)",
+  "initialBalance": 200000,
+  "maxDailyLoss": { "current": 0, "target": 8000 },
+  "maxLoss": { "current": 0, "target": 16000 },
+  "profitTarget": { "current": 0, "target": 16000 },
+  "profit": 0,
+  "currency": "USD",
+  "isFunded": false,
+  "daysTraded": 0,
+  "activeDays": 70
+}
+```
+
+**`AccountTargets`** — `GET /v2/prop/prop-accounts/{propAccountUuid}/account-targets`
+(404 = no targets set yet). Limits are **percentages**; absolute equity floors are nested
+under **`targetLevels`**; the period field is `minimumTradingPeriod` (not `minTradingDays`):
 
 ```json
 {
   "propAccountUuid": "string (uuid)",
   "login": 500123,
-  "tradingAccountId": "string — same value as TradingAccount.login, but as a string",
-  "status": "string — see enums.md: account-in-challenge status",
-  "netProfit": 245.30,
-  "maxDrawdown": -3.2,
-  "tradingDays": 12
+  "maxLossPercentage": 8,
+  "maxDailyLossPercentage": 4,
+  "dailyLossCalcType": "INITIAL | BALANCE | EQUITY | BALANCE_OR_EQUITY",
+  "profitTargetPercentage": 8,
+  "maxDailyProfitPercentage": 0,
+  "minimumTradingPeriod": 5,
+  "maximumTradingPeriod": 0,
+  "initialBalance": 200000,
+  "targetLevels": {
+    "maxDailyLossEquityLevel": 192000,
+    "maxLossEquityLevel": 184000,
+    "profitTargetEquityLevel": 216000,
+    "maxDailyProfitEquityLevel": 0,
+    "activeDays": 70,
+    "tradingDays": 12,
+    "maxDailyLossCalculationBase": 200000
+  }
+}
+```
+
+**`FailureSnapshot`** — `GET /v2/prop/prop-accounts/{propAccountUuid}/failure-snapshot`
+(404 = account has not failed / no snapshot). Docs-derived shape, not yet captured live:
+
+```json
+{
+  "propAccountUuid": "string (uuid)",
+  "login": 500123,
+  "timestamp": "string (RFC 3339)",
+  "accountFailureReason": "MAX_LOSS_REACHED — full value set unpublished, see enums.md",
+  "openPositions": 0,
+  "evalEquity": 183512.4,
+  "maxDailyLoss": 8000,
+  "maxLoss": 16000,
+  "startingBalance": 200000,
+  "activeDays": 70,
+  "tradingDays": 12,
+  "tradingPeriod": 30
 }
 ```
