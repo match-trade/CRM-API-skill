@@ -81,7 +81,7 @@ account moves to `ACTIVE_PARTICIPATING_IN_CHALLENGE`. (For crypto fees the depos
 | `DELETE /v2/prop/challenges/{challengeUuid}` | delete a challenge |
 | `GET /v2/prop/challenges/{challengeUuid}/add-ons` | challenge add-ons |
 | `POST /v1/prop/challenge-statistics` | challenge statistics, all accounts in the challenge(s) (note: still `v1`) |
-| `POST /v1/prop/{accountId}/challenge-statistics` | statistics for **one** prop account (same item shape) |
+| `POST /v1/prop/accounts/{accountId}/challenge-statistics` | statistics for **one** prop account (same item shape). **Live-verified path** — the docs misprint it as `/v1/prop/{accountId}/challenge-statistics`, which 404s (`error://crm-api/path-not-found`) |
 | `GET /v2/prop/add-ons/{addOnUuid}` · `POST /v2/prop/add-ons` · `PUT …` · `DELETE …` | manage add-ons |
 | `GET /v2/prop/discounts` | discounts |
 | `GET /v2/prop/evaluations` | evaluation requests list |
@@ -97,10 +97,11 @@ This endpoint's body shape is easy to get wrong, and the error message doesn't h
 - **The response is an *unscoped* Spring page envelope** — `{content, totalPages, totalElements,
   number, size}` — containing **every prop account belonging to the challenge(s) you asked
   about**, not just one. This endpoint has no filter down to a single login. For one account's
-  stats, prefer the docs-documented per-account variant
-  **`POST /v1/prop/{accountId}/challenge-statistics`** (returns a single object of the same
-  shape); otherwise page through with a generous `size` (e.g. `size=200`) and filter `content`
-  client-side by `login` (note `tradingAccountId` is a UUID, not the login).
+  stats, use the per-account variant
+  **`POST /v1/prop/accounts/{accountId}/challenge-statistics`** (returns a single object of the
+  same shape; live-verified path — the docs misprint it without the `/accounts/` segment, and
+  that form 404s); otherwise page through with a generous `size` (e.g. `size=200`) and filter
+  `content` client-side by `login` (note `tradingAccountId` is a UUID, not the login).
 - **A wrong body shape always comes back as the same generic `400 "Failed to parse json"`**,
   whether the JSON you sent is syntactically valid or not. The failure is a **type mismatch**
   against the endpoint's expected `List<UUID>`, not a JSON-syntax error — so don't waste time
@@ -154,8 +155,10 @@ This endpoint's body shape is easy to get wrong, and the error message doesn't h
    response is unscoped.** Body is a bare array of `challengeUuid` strings — not
    `propAccountUuid`/`login`/`crmAccountUuid`, and not an object. The response is every account in
    the given challenge(s), Spring-paginated; for a single account use
-   `POST /v1/prop/{accountId}/challenge-statistics` instead, or page through (`size=200`) and
-   filter client-side by `login`. A wrong body shape always returns the same generic
+   `POST /v1/prop/accounts/{accountId}/challenge-statistics` instead (note the `/accounts/`
+   segment — the path printed in the docs omits it and 404s; which identifier `{accountId}`
+   expects — propAccountUuid vs tradingAccountId — is not stated in the docs, confirm on your
+   environment), or page through (`size=200`) and filter client-side by `login`. A wrong body shape always returns the same generic
    `400 "Failed to parse json"` regardless of whether the JSON itself parses — it's a type
    mismatch against `List<UUID>`, not a syntax error. Full detail above and in `endpoints.md`.
 3. **`GET /v2/prop/prop-accounts/{propAccountUuid}/account-targets` returns `404` when there are
@@ -207,7 +210,8 @@ here — finance data lives on `TradingAccount.financeInfo` (a different call):
 
 **`ChallengeStatistics` response item** — one entry inside `content[]` of
 `POST /v1/prop/challenge-statistics` (the per-account variant
-`POST /v1/prop/{accountId}/challenge-statistics` returns a single object of this same shape).
+`POST /v1/prop/accounts/{accountId}/challenge-statistics` — live-verified path, docs misprint it
+without `/accounts/` — returns a single object of this same shape).
 The P&L field is **`profit`**; limits/targets are **nested `{current, target}` objects** —
 these are what challenge progress bars are built from. There is **no flat `status`** field:
 

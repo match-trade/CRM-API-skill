@@ -6,6 +6,10 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Fixed
+- **Per-account challenge-statistics path corrected** to
+  `POST /v1/prop/accounts/{accountId}/challenge-statistics` (live-verified). The previous
+  entry used the path as printed in the docs, `/v1/prop/{accountId}/challenge-statistics`,
+  which does not exist — it 404s with `error://crm-api/path-not-found`.
 - **All Prop V2 / trading example payloads rebuilt from the official crm-api docs response
   schemas** (cross-checked against live-verified integrator findings). The previous examples
   were reconstructed, not captured, and had wrong field names/shapes: prop accounts use `uuid`
@@ -19,7 +23,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
   `id`/`symbol`+`alias`/`side` with `stopLoss`, `takeProfit`, `netProfit`, `margin` and a nested
   partials `positions[]` array. Each example file now states its provenance in `_comment`.
 - `references/prop.md` "Prop V2 read objects" rewritten to the docs-confirmed shapes;
-  documented the per-account variant `POST /v1/prop/{accountId}/challenge-statistics`.
+  documented the per-account variant (path corrected above).
 - `references/pagination-filtering.md`: "(verified live)" now applies only to
   `v2/prop/prop-accounts`; the other `v2/prop/*` list endpoints are marked docs-derived.
 - `references/enums.md`: added the 10th account-in-challenge status `AWAITING_PHASE_PAYMENT`,
