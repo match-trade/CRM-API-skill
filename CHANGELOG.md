@@ -5,7 +5,28 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added (synced with the published CRM-API docs, 2026-11-24)
+- Endpoint inventory: 12 endpoints that were in the official docs but missing from the
+  inventory — `GET /v1/accounts`, `POST /v1/accounts/{accountUuid}/trading-accounts`,
+  `GET /v1/trading-accounts`, `POST /v1/trading-accounts/bulk-delete`,
+  `GET /v1/trading-accounts/trading-data/ledgers`, `GET /v1/symbols`, `GET /v1/candles`,
+  `POST /v1/groups`, `GET /v2/prop/add-ons`,
+  `GET /v2/prop/competitions/{competitionUuid}/competition-accounts`,
+  `GET /v1/prop/competitions/{competitionUuid}/account-statistics`,
+  `POST /v2/prop/prop-accounts/{propAccountUuid}/evaluations/request`. Docs-derived, not
+  live-verified.
+- `references/trading.md`: symbols, group details, candles and the single-account ledgers call.
+- `references/accounts.md`: trading-account bulk delete (soft delete, `errorDetails`), roles and
+  what IB functionality the API exposes.
+- `references/environments.md`: the mandatory production conformance test and its checklist.
+- `references/authentication.md`: backend Admin/Manager token + HMAC are not CRM-API keys.
+- `references/prop.md`: phase → offer mapping (demo vs real phases), add-on list, competition
+  accounts and competition-wide statistics, evaluation request.
+
 ### Fixed
+- Endpoint count corrected: the inventory listed 92 rows but was headed "91"; it now has 104.
+- Required params aligned with the docs: `phaseStep` on `PUT /v2/prop/prop-accounts/{uuid}`,
+  `type` on `POST /v2/prop/add-ons`, `name` on `POST`/`PUT /v2/prop/competitions`.
 - **Per-account challenge-statistics path corrected** to
   `POST /v1/prop/accounts/{accountId}/challenge-statistics` (live-verified). The previous
   entry used the path as printed in the docs, `/v1/prop/{accountId}/challenge-statistics`,

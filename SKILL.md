@@ -109,12 +109,12 @@ note: `references/authentication.md`. **Confirmed against the UAT environment: `
 
 | You want to… | File | Has worked JSON example? |
 |---|---|---|
-| Base URLs, ports, partnerID, time, limits | `references/environments.md` | no |
+| Base URLs, ports, partnerID, time, limits, production conformance test | `references/environments.md` | no |
 | Token, Bearer scheme, API ACCESS rights, OTT permission | `references/authentication.md` | no |
-| The full list of 91 REST endpoints (method + path) | `references/endpoints.md#rest-endpoint-inventory-91-endpoints` | no |
-| Create/update accounts & trading accounts, lead→client | `references/accounts.md` | yes |
+| The full list of 104 REST endpoints (method + path) | `references/endpoints.md#rest-endpoint-inventory-104-endpoints` | no |
+| Create/update accounts & trading accounts, lead→client, roles & IB | `references/accounts.md` | yes |
 | Gateways, deposits, withdrawals, credit, statuses | `references/payments.md` | yes |
-| Positions, orders, trading-data, ledgers | `references/trading.md` | yes |
+| Positions, orders, trading-data, ledgers, symbols, groups, candles | `references/trading.md` | yes |
 | Prop Trading v2: challenges, competitions, evaluations | `references/prop.md#prop-trading-v2` | yes — shapes from official docs + live-verified findings; values illustrative, not captured payloads |
 | Prediction Market: bets, outcomes, PRED instruments | `references/prediction-market.md#prediction-market` | no |
 | gRPC streaming services, heartbeats, reconnection, error codes | `references/grpc-streaming.md#grpc-streaming` | no |

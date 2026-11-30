@@ -55,3 +55,21 @@ is the shared demo every integrator uses.
   v1 prop endpoints are deprecated — migrate. `platform-logs` is `v2/*`.
 - Systems are restricted to **QFX** type on current releases; MT4/MT5-specific behaviour through
   this API is limited. Treat `systemType` values (`MT4`/`MT5`/`QFX`) as read-only metadata.
+
+## Going to production — conformance test (mandatory)
+
+Before a third-party integration is approved for production, Match-Trade requires a **conformance
+test**: make a copy of the conformance test spreadsheet linked from the
+[Conformance Testing](https://app.theneo.io/match-trade/crm-api/introduction/crm-integration/conformance)
+docs page, run each case, mark it `Passed` / `Not passed` / `Unsupported`, and share it with the
+Match-Trade integration team for review. The checklist it covers:
+
+- API key + base URL obtained from the broker; connection verified (`GET /v1/offers` → `200`).
+- Offers documented; payment gateways retrieved; gateway currency matches the planned
+  trading-account currency.
+- Account-existence check before create (`GET /v1/accounts/by-email/{email}`) to prevent duplicates.
+- Test user account created, plus a trading account linked to it.
+- Manual-gateway deposit and withdrawal tested, and both verified on the trading account.
+- Platform login works with the created credentials.
+- Error handling on every call; rate limits respected (500 / 200 req/min); monitoring of response
+  times and errors in place.

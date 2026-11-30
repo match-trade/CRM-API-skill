@@ -26,7 +26,7 @@ receiver, and concise reference documentation covering every part of the API.
   trading events and CRM events; plus webhooks for CRM/payment events.
 - **SSO** — generate One-Time-Token login links into the trading platform.
 
-The full surface is **91 REST endpoints** plus the gRPC streaming services — all catalogued in
+The full surface is **104 REST endpoints** plus the gRPC streaming services — all catalogued in
 `references/`.
 
 ## Requirements
@@ -69,7 +69,7 @@ CHANGELOG.md                   Release notes
 references/
   environments.md              Base URLs, gRPC port, partnerID, rate limits, time format
   authentication.md            Bearer token, API ACCESS rights, OTT permission
-  endpoints.md                 Full 91-endpoint REST inventory (method + path + params)
+  endpoints.md                 Full 104-endpoint REST inventory (method + path + params)
   accounts.md                  Accounts & trading accounts; offer→group; lead vs client
   payments.md                  Gateways, deposits/withdrawals, credit, status lifecycle
   trading.md                   Positions, orders, trading-data, ledgers
