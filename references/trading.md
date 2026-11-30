@@ -53,8 +53,9 @@ than sending `""`/`null`.
 ledger stream exposes more operation types and ~28 `additionalType` values (corrections, fees,
 bonuses…) — see `grpc-streaming.md` / `enums.md`.
 
-Single account: `GET /v1/trading-accounts/trading-data/ledgers?systemUuid=&login=&types=` (`types`
-required; optional `from`, `to`, `limit`, `additionalTypes`). Returns
+Single account: `GET /v1/trading-accounts/trading-data/ledgers?systemUuid=&login=&types=DEPOSIT&types=WITHDRAWAL`
+(`types` required — an array, sent as a repeated query param; optional `from`, `to`, `limit`,
+`additionalTypes`). Docs-derived; the array encoding has not been checked against UAT. Returns
 `{"operations":[{id, type, time, profit, comment, additionalType}]}`.
 
 ### Closed positions example

@@ -1,6 +1,6 @@
 # REST endpoint inventory (104 endpoints)
 
-Auto-generated from the published CRM-API docs and cross-checked against live UAT. **Paths and methods are normalized** (the docs show some methods lower-cased and some paths with/without a leading slash — they are equivalent). All paths are relative to the environment base URL; prepend it and send `Authorization: Bearer <apiKey>`.
+Auto-generated from the published CRM-API docs and cross-checked against live UAT. Exception: the 12 rows added in the 2026-11 docs sync (listed in `CHANGELOG.md`) are docs-derived and **not yet live-verified**. **Paths and methods are normalized** (the docs show some methods lower-cased and some paths with/without a leading slash — they are equivalent). All paths are relative to the environment base URL; prepend it and send `Authorization: Bearer <apiKey>`.
 
 > `2xx` with body unless noted. `204` = success, empty body. `v2/*` = newer surface (Prop V2, platform-logs). Required params listed; everything else is optional. Full request/response field detail lives in the per-area reference files.
 >
@@ -22,11 +22,11 @@ Auto-generated from the published CRM-API docs and cross-checked against live UA
 | `GET` | `/v1/accounts/by-uuid/{accountUuid}` | path: accountUuid | 200 |
 | `PATCH` | `/v1/accounts/{accountUuid}` | path: accountUuid | 200 |
 | `GET` | `/v1/accounts/{accountUuid}/timeline-events` | path: accountUuid | 200 |
+| `POST` | `/v1/accounts/{accountUuid}/trading-accounts` | path: accountUuid; body: offerUuid | 200 |
 | `POST` | `/v1/change-password` | body: accountUuid, newPassword | 204 |
 | `GET` | `/v1/trading-account` | query: systemUuid, login | 200 |
 | `PATCH` | `/v1/trading-account` | query: systemUuid, login | 200 |
 | `PUT` | `/v1/trading-account/leverage` | query: systemUuid, login; body: leverage | 204 |
-| `POST` | `/v1/accounts/{accountUuid}/trading-accounts` | path: accountUuid; body: offerUuid | 200 |
 | `GET` | `/v1/trading-accounts` | query (all optional): query, page, size (max 1000), sort, from, to | 200 |
 | `POST` | `/v1/trading-accounts/bulk-delete` | body: systemUuid, logins | 200 |
 
@@ -34,6 +34,8 @@ Auto-generated from the published CRM-API docs and cross-checked against live UA
 
 | Method | Path | Required params | Returns |
 |---|---|---|---|
+| `GET` | `/v1/candles` | query: systemUuid, symbol, interval, from, to | 200 |
+| `GET` | `/v1/symbols` | query: systemUuid, group | 200 |
 | `POST` | `/v1/trading-accounts` | — | 200 |
 | `POST` | `/v1/trading-accounts/correction-order/create` | body: systemUuid, login, instrument, volume, side, price | 200 |
 | `DELETE` | `/v1/trading-accounts/pending-order/cancel` | body: systemUuid, login, instrument | 200 |
@@ -57,8 +59,6 @@ Auto-generated from the published CRM-API docs and cross-checked against live UA
 | `POST` | `/v1/trading-accounts/trading-data/open-positions-by-ids` | — | 200 |
 | `POST` | `/v1/trading-accounts/trading-data/order-history` | body: systemUuid, statuses, logins | 200 |
 | `POST` | `/v1/trading-accounts/trading-data/order-history-by-ids` | body: systemUuid, login, from, to, ids | 200 |
-| `GET` | `/v1/candles` | query: systemUuid, symbol, interval, from, to | 200 |
-| `GET` | `/v1/symbols` | query: systemUuid, group | 200 |
 
 ## Payments  (7)
 
@@ -118,8 +118,8 @@ Auto-generated from the published CRM-API docs and cross-checked against live UA
 |---|---|---|---|
 | `POST` | `/v1/prop/challenge-statistics` | body: array of `challengeUuid` strings (required) — **not** `propAccountUuid`/`login`/`crmAccountUuid`; response is an unscoped Spring page of every account in the challenge(s), see `prop.md` | 200,400 |
 | `POST` | `/v1/prop/accounts/{accountId}/challenge-statistics` | statistics for one prop account (single object, same item shape as above) — see `prop.md`. Live-verified path; the docs' printed form without `/accounts/` 404s (`error://crm-api/path-not-found`) | 200 |
-| `GET` | `/v1/prop/competitions/{competitionUuid}/accounts/{competitionAccountUuid}/account-statistics` | path: competitionUuid, competitionAccountUuid | 200,400,401,403,500 |
 | `GET` | `/v1/prop/competitions/{competitionUuid}/account-statistics` | path: competitionUuid | 200,400,401,403,500 |
+| `GET` | `/v1/prop/competitions/{competitionUuid}/accounts/{competitionAccountUuid}/account-statistics` | path: competitionUuid, competitionAccountUuid | 200,400,401,403,500 |
 | `GET` | `/v2/prop/add-ons` | — | 200 |
 | `POST` | `/v2/prop/add-ons` | body: type, name, description, challengeModifiers (incl. feeIncreasePercentage) | 200 |
 | `DELETE` | `/v2/prop/add-ons/{addOnUuid}` | — | 204 |

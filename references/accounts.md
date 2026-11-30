@@ -129,7 +129,8 @@ custom roles from Roles Management) scope what a CRM user — and therefore its 
 
 IB is a separate CRM module that must be enabled by Match-Trade first. Through the API you can only:
 
-- create an IB / sub-IB — `POST /v1/accounts` with the `IB` or `SUB_IB` role;
+- create an IB / sub-IB — `POST /v1/accounts` with `accountConfiguration.roleUuid` set to the
+  `IB` or `SUB_IB` role's UUID from `GET /v1/roles` (the API takes the UUID, not the role name);
 - attach a new client to an existing IB — `accountConfiguration.ibParentTradingAccountUuid` on
   `POST /v1/accounts`;
 - set or change a trading account's commission plan — `commissionUuid` on `PATCH /v1/trading-account`;
