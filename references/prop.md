@@ -49,7 +49,10 @@ account moves to `ACTIVE_PARTICIPATING_IN_CHALLENGE`. (For crypto fees the depos
 - A **Challenge** is the prop product: a multi-phase structure with targets, loss limits, an entry
   fee, and an optional profit split. It can be configured **in the Prop CRM**, and it can also be
   created/updated/deleted via the API (`POST/PUT/DELETE /v2/prop/challenges`). Each phase maps to an
-  offer; phase progression is validated by the prop system.
+  offer; phase progression is validated by the prop system. Phases 1–4 and Tournament create
+  **demo** accounts; Funded and Instant Funding create **real** accounts — so a minimal 2-phase
+  challenge needs three offers (Phase 1, Phase 2, Funded). With the Match-Trader Prop CRM the
+  phase→offer wiring is configured there; you only touch offers when building your own flow.
 - A **Prop Account** (`propAccountUuid`) is a participant's account inside a challenge/competition.
 - A **Competition** is a ranked event; competition accounts join a competition.
 
@@ -67,6 +70,7 @@ account moves to `ACTIVE_PARTICIPATING_IN_CHALLENGE`. (For crypto fees the depos
 | `POST /v2/prop/prop-accounts/{propAccountUuid}/force-snapshot` | force a snapshot |
 | `POST /v2/prop/prop-accounts/{propAccountUuid}/evaluations/confirm` | confirm evaluation (pass) |
 | `POST /v2/prop/prop-accounts/{propAccountUuid}/evaluations/reject` | reject evaluation |
+| `POST /v2/prop/prop-accounts/{propAccountUuid}/evaluations/request` | submit an evaluation request (progress to next phase); no body, returns **204** |
 | `GET /v2/prop/prop-accounts/{propAccountUuid}/payments/deposits/amount` | amount to deposit to activate the challenge |
 | `GET /v2/prop/prop-accounts/{propAccountUuid}/payments/withdrawals/info` | max withdrawal info |
 | `POST /v2/prop/prop-accounts/{propAccountUuid}/payments/withdrawals/manual` | manual withdrawal (recalculates max daily loss) |
@@ -82,7 +86,8 @@ account moves to `ACTIVE_PARTICIPATING_IN_CHALLENGE`. (For crypto fees the depos
 | `GET /v2/prop/challenges/{challengeUuid}/add-ons` | challenge add-ons |
 | `POST /v1/prop/challenge-statistics` | challenge statistics, all accounts in the challenge(s) (note: still `v1`) |
 | `POST /v1/prop/accounts/{accountId}/challenge-statistics` | statistics for **one** prop account (same item shape). **Live-verified path** — the docs misprint it as `/v1/prop/{accountId}/challenge-statistics`, which 404s (`error://crm-api/path-not-found`) |
-| `GET /v2/prop/add-ons/{addOnUuid}` · `POST /v2/prop/add-ons` · `PUT …` · `DELETE …` | manage add-ons |
+| `GET /v2/prop/add-ons` | list all add-ons (with `challengeModifiers` and `configuredChallenges`) |
+| `GET /v2/prop/add-ons/{addOnUuid}` · `POST /v2/prop/add-ons` · `PUT …` · `DELETE …` | manage add-ons. Create requires `type`, `name`, `description` and `challengeModifiers.feeIncreasePercentage` |
 | `GET /v2/prop/discounts` | discounts |
 | `GET /v2/prop/evaluations` | evaluation requests list |
 | `GET /v2/prop/broker-configuration` · `PUT …` | read/update prop broker configuration |
@@ -121,10 +126,12 @@ This endpoint's body shape is easy to get wrong, and the error message doesn't h
 | `GET /v2/prop/competitions/{competitionUuid}` | competition detail |
 | `PUT /v2/prop/competitions/{competitionUuid}` | update a competition |
 | `GET /v2/prop/competitions/{competitionUuid}/ranking` | ranking |
-| `GET /v2/prop/competition-accounts` | list competition accounts |
+| `GET /v2/prop/competition-accounts` | list competition accounts (all competitions) |
+| `GET /v2/prop/competitions/{competitionUuid}/competition-accounts` | accounts in one competition; query `search`, `status`, `from`, `to`, `page`, `size`, `sort` |
 | `POST /v2/prop/competitions/{competitionUuid}/competition-accounts` | create competition account |
 | `GET /v2/prop/competitions/{competitionUuid}/competition-accounts/{competitionAccountUuid}` | one competition account |
 | `PUT /v2/prop/competitions/{competitionUuid}/competition-accounts/{competitionAccountUuid}` | update it |
+| `GET /v1/prop/competitions/{competitionUuid}/account-statistics` | stats for every account in the competition (still `v1`); Spring page, newest first; items carry `balance`, `equity`, `profit` and `maxDailyLoss`/`maxLoss` `{current, target}` |
 | `GET /v1/prop/competitions/{competitionUuid}/accounts/{competitionAccountUuid}/account-statistics` | per-account stats (still `v1`) |
 
 ## Statuses (see `enums.md` for full lists)

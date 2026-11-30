@@ -9,6 +9,9 @@
   **inherits that user's role and permissions** — an API key created for an Admin user has Admin
   rights; a scoped user's key is limited to its branch/group scope and per-endpoint rights.
 - Tokens are **valid until revoked** (no expiry). The sandbox demo key is permanent.
+- **Don't confuse it with backend Token + HMAC.** The token/HMAC pairs generated in the backend
+  Admin panel (Special Accounts) sign in to the Admin and Manager applications only — they are
+  **not** valid for CRM-API requests. Only the CRM API key works here.
 - Always use TLS (port 443). Plain HTTP / insecure connections may be rejected.
 
 ## REST header — `Bearer` (verified)

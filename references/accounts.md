@@ -91,6 +91,12 @@ Credit is non-withdrawable bonus funds and can let balance go negative.
 | `PUT /v1/trading-account/leverage?systemUuid=&login=` | change leverage; body `{"leverage":"100"}`; returns **204** |
 | `POST /v1/change-password` | set a trader's password (server-encrypts); returns **204** |
 | `POST /v1/accounts/bulk-delete` | delete multiple accounts |
+| `POST /v1/trading-accounts/bulk-delete` | delete multiple trading accounts: `{systemUuid, logins[]}` → `{errorDetails[]}` |
+
+**Trading-account bulk delete is soft.** It removes the accounts from the CRM and platform only;
+they stay in the Manager and can be restored. Accounts that can't be deleted (e.g. IB / SUB IB with
+existing IB relationships) are skipped and reported in `errorDetails` — check it, a `200` does not
+mean every login was removed.
 
 `access` enum: `FULL` · `CLOSE_ONLY` · `TRADING_DISABLED` · `TRADING_AND_LOGIN_DISABLED`.
 
@@ -113,3 +119,22 @@ MARGIN_CALL, LOGIN`. `createdBy` may be `null`. Filter with `?type=`.
   "New contact" → `NEW_CONTACT`, "Hot" → `READY_TO_DEPOSIT`); discover per system, don't hardcode.
 - `POST /v1/user-notifications` — inbox message: `{subject(<=255), content(<=120000, HTML ok),
   accountUuids[]}`.
+
+## Roles and IB (Introducing Broker)
+
+Roles (`GET /v1/roles`, read-only) for end clients: **`USER`** (standard trader — use this for
+external integrations), **`IB`** / **`SUB_IB`** (Introducing Broker; set automatically when a user
+becomes an IB) and **`GUEST`** (token-only, read-only investor access). Back-office roles (`ADMIN`,
+custom roles from Roles Management) scope what a CRM user — and therefore its API key — can do.
+
+IB is a separate CRM module that must be enabled by Match-Trade first. Through the API you can only:
+
+- create an IB / sub-IB — `POST /v1/accounts` with `accountConfiguration.roleUuid` set to the
+  `IB` or `SUB_IB` role's UUID from `GET /v1/roles` (the API takes the UUID, not the role name);
+- attach a new client to an existing IB — `accountConfiguration.ibParentTradingAccountUuid` on
+  `POST /v1/accounts`;
+- set or change a trading account's commission plan — `commissionUuid` on `PATCH /v1/trading-account`;
+- read accrued IB commissions — ledgers with type `AGENT_COMMISSION`.
+
+The partner tree and commission plans (tiers, splits) are configured in the CRM and are not exposed
+through the API.
